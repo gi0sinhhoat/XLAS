@@ -1,5 +1,3 @@
-"""XLAS Streamlit app. Does not load, execute, or modify the research notebook."""
-
 import hashlib
 import io
 from pathlib import Path
@@ -22,7 +20,6 @@ SAMPLES = {
     "Bàn tay": "sample2_hand.jpg",
     "Đầu gối": "sample3_knee.jpg",
 }
-# Local samples stay available; deployment lists only files present in that copy.
 SAMPLES = {label: name for label, name in SAMPLES.items() if (ROOT / 'static' / 'samples' / name).is_file()}
 DEFAULTS = DEFAULT_PARAMETERS
 
@@ -115,7 +112,6 @@ def main():
         if st.session_state.get("result_signature") != signature:
             with st.spinner("Đang xử lý ảnh…"):
                 result = process_xray_pipeline(data, **params)
-            # Session-local only: uploaded images are not cached between users or written to disk.
             st.session_state.result = result
             st.session_state.result_signature = signature
         result = st.session_state.result
@@ -170,7 +166,6 @@ def main():
 
     with numbers:
         frame = pd.DataFrame(metric_rows(metrics))
-        # Keep reference text and infinity readable without mixed Arrow column types.
         frame["PSNR (dB)"] = frame["PSNR (dB)"].map(lambda value: f"{value:.2f}" if isinstance(value, (float, int)) else value)
         st.dataframe(frame, hide_index=True, width="stretch")
         histogram = pd.DataFrame([

@@ -1,5 +1,3 @@
-"""Input and display helpers; the existing image algorithms remain in processor.py."""
-
 import base64
 import csv
 import io
@@ -56,7 +54,6 @@ def clamp_roi(x: int, y: int, size: int) -> tuple[int, int, int]:
 
 
 def normalize_parameters(values=None) -> dict:
-    """Validate both HTTP and Python callers before invoking OpenCV."""
     params = {**DEFAULT_PARAMETERS, **(values or {})}
     if set(params) - set(DEFAULT_PARAMETERS):
         raise ValueError("Có tham số xử lý không được hỗ trợ.")

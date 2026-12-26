@@ -1,13 +1,10 @@
-# Local research files stay on this computer, never in the deployment repository.
 Processing/
 data/
 outputs/
 reports/
-# These originals contain burned-in patient-style identifiers. Never upload.
 static/samples/sample1_wrist.jpg
 static/samples/sample2_hand.jpg
 
-# Local environments, credentials, generated files.
 .venv/
 venv/
 __pycache__/
@@ -23,6 +20,4 @@ __pycache__/
 .codex/
 .agents/
 
-# Historical local artifacts are not deployment assets.
 archive/
-
