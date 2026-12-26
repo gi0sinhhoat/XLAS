@@ -170,7 +170,7 @@ def compute_sobel_and_canny(img, canny_low=50, canny_high=150):
     return sobel, canny
 
 
-def create_red_overlay(base_img: np.ndarray, canny_mask: np.ndarray, color_rgb=(255, 0, 0)) -> np.ndarray:
+def create_red_overlay(base_img: np.ndarray, canny_mask: np.ndarray, color_rgb=(255, 59, 48)) -> np.ndarray:
     rgb_base = cv2.cvtColor(base_img, cv2.COLOR_GRAY2RGB)
     edge_indices = canny_mask > 0
     rgb_base[edge_indices] = color_rgb
